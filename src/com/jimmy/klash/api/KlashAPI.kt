@@ -23,6 +23,7 @@ class KlashAPI private constructor(
     private val token: String,
     private val engine: HttpClientEngine,
     private val logger: org.slf4j.Logger,
+    private val ktorLoggingLevel: LogLevel,
     private val testing: Boolean
 ) {
 
@@ -30,17 +31,23 @@ class KlashAPI private constructor(
         token: String,
         engine: HttpClientEngine = Java.create(),
         logger: org.slf4j.Logger = LoggerFactory.getLogger(KlashAPI::class.java),
-    ) : this(token, engine, logger, false)
+        ktorLoggingLevel: LogLevel = LogLevel.NONE
+    ) : this(token, engine, logger, ktorLoggingLevel, false)
 
     internal constructor(
         engine: HttpClientEngine = Java.create(),
         logger: org.slf4j.Logger = LoggerFactory.getLogger(KlashAPI::class.java),
-    ) : this("", engine, logger, true)
+        ktorLoggingLevel: LogLevel = LogLevel.NONE
+    ) : this("", engine, logger, ktorLoggingLevel, true)
 
     private val client: HttpClient = HttpClient(engine) {
         install(Logging) {
-            logger = Logger.DEFAULT
-            level = LogLevel.INFO
+            logger = object : Logger {
+                override fun log(message: String) {
+                    this@KlashAPI.logger.info(message)
+                }
+            }
+            level = ktorLoggingLevel
 
             sanitizeHeader {
                 it == HttpHeaders.Authorization

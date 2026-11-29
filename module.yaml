@@ -33,22 +33,24 @@ settings:
     enabled: true
   publishing:
     enabled: true
-    group: io.github.Jimmy474
+    group: io.github.jimmy474
     artifactId: klashapi
     version: 0.1.0-alpha.1
 
-    mavenCentral: enabled
+    mavenCentral:
+      publishingMode: auto
+      enabled: true
     signArtifacts: true
     publishSources: true
 
     pom:
       name: KlashAPI
       description: Kotlin JVM client library for the Clash of Clans API
-      url: https://github.com/Jimmy474/KlashAPI
+      url: https://github.com/jimmy474/KlashAPI
       scm:
-        url: https://github.com/Jimmy474/KlashAPI
+        url: https://github.com/jimmy474/KlashAPI
       developers:
-        - name: Jaimin Vashi
+        - name: Jaimin Maheshkumar Vashi
       licenses:
         - name: MIT
           url: https://opensource.org/license/MIT
