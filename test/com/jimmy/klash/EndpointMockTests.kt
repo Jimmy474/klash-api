@@ -3,6 +3,7 @@ package com.jimmy.klash
 import com.jimmy.klash.api.ClanQueryParams
 import com.jimmy.klash.api.KlashAPI
 import com.jimmy.klash.api.KlashApiException
+import com.jimmy.klash.model.WarFrequency
 import io.ktor.client.engine.mock.*
 import io.ktor.http.*
 import kotlinx.coroutines.test.runTest
@@ -77,7 +78,7 @@ class EndpointMockTests {
             assertNull(request.url.parameters["after"])
             respond(paging, HttpStatusCode.OK, headers)
         })
-        api.getClans(ClanQueryParams(limit = 1, before = "prev+/="))
+        api.getClans(ClanQueryParams(limit = 1, before = "prev+/=", warFrequency = WarFrequency.Any))
         assertFailsWith<IllegalArgumentException> { ClanQueryParams(before = "a", after = "b") }
         assertFailsWith<IllegalArgumentException> { ClanQueryParams(limit = 0) }
     }

@@ -6,6 +6,7 @@ import com.jimmy.klash.api.QueryParams
 import com.jimmy.klash.model.ClanWarLeagueWar
 import com.jimmy.klash.model.ClanWarResponse
 import com.jimmy.klash.model.VerifyTokenStatus
+import com.jimmy.klash.model.WarFrequency
 import io.ktor.client.engine.mock.*
 import io.ktor.http.*
 import io.ktor.http.content.*
@@ -45,13 +46,14 @@ class EndpointSuccessTests {
     private fun page(item: String) = """{"items":[$item],"paging":{"cursors":{"before":"previous","after":"next"}}}"""
     private val params = QueryParams(limit = 1, after = "next+/=")
     private val query = mapOf("limit" to listOf("1"), "after" to listOf("next+/="))
+    private val queryClan = mapOf("limit" to listOf("1"), "after" to listOf("next+/="), "warFrequency" to listOf("any"))
 
     private data class Case(val name: String, val path: String, val response: String, val query: Map<String, List<String>> = emptyMap(), val method: HttpMethod = HttpMethod.Get, val call: suspend (KlashAPI) -> Unit)
 
     @TestFactory
     fun successfulEndpoints() : List<org.junit.jupiter.api.DynamicTest> {
         val cases = listOf(
-            Case("clans", "/clans", page(search), query) { assertEquals("Test clan", it.getClans(ClanQueryParams(limit = 1, after = "next+/=")).items.single().name) },
+            Case("clans", "/clans", page(search), queryClan) { assertEquals("Test clan", it.getClans(ClanQueryParams(limit = 1, after = "next+/=", warFrequency = WarFrequency.Any)).items.single().name) },
             Case("clan", "/clans/%23ABC", clan) { assertEquals("Welcome", it.getClan("ABC").description) },
             Case("members", "/clans/%23ABC/members", page(member), query) { assertEquals("Alice", it.getClanMembers("ABC", params).items.single().name) },
             Case("currentWar", "/clans/%23ABC/currentwar", war) { assertEquals("Test clan", assertIs<ClanWarResponse.ClanWar>(it.getClanCurrentWar("ABC")).clan.name) },
