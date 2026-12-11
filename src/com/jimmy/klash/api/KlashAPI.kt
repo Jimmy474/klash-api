@@ -88,7 +88,7 @@ class KlashAPI private constructor(
         expectSuccess = false
 
         defaultRequest {
-            host = if (testing) TESTING_URL else "api.clashofclans.com"
+            host = if (testing) TESTING_URL else PRODUCTION_URL
             url {
                 protocol = URLProtocol.HTTPS
                 if (!testing) encodedPath = "/v1/"
@@ -99,7 +99,7 @@ class KlashAPI private constructor(
     }
 
     companion object{
-        const val PRODUCTION_URL = "api.clashofclans.com/v1"
+        const val PRODUCTION_URL = "api.clashofclans.com"
         const val TESTING_URL = "mock.clashk.ing"
         private const val LEAGUE_DEPRECATION_MESSAGE = "Supercell replaced Home Village trophy leagues with ranked league tiers `/leaguetiers/{leagueTierId}`, though this endpoint still returns HTTP 200 on live servers."
     }
