@@ -3,17 +3,22 @@ product: jvm/lib
 description: "Kotlin library for clash of clans api"
 
 dependencies:
-  - $ktor.client.core
+  - $ktor.client.core:
+      exported: true
   - $ktor.client.java
   - $ktor.client.contentNegotiation
   - $ktor.serialization.kotlinx.json
   - $ktor.serialization
   - $ktor.client.resources
   - $ktor.client.auth
-  - $libs.ktor.client.logging
-  - $kotlin.serialization.core
-  - $kotlin.serialization.json
-  - $libs.slf4j.api
+  - $libs.ktor.client.logging:
+      exported: true
+  - $kotlin.serialization.core:
+      exported: true
+  - $kotlin.serialization.json:
+      exported: true
+  - $libs.slf4j.api:
+      exported: true
 
 test-dependencies:
   - $libs.ktor.client.mock
